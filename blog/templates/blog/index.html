@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My Blog{% endblock %}
+{% block css_files %}
+    <link rel="stylesheet" href="{% static 'blog/post.css' %}">
+    <link rel="stylesheet" href="{% static 'blog/index.css' %}">
+{% endblock %}
+
+{% block content %}
+{% load static %}
+
+<section id="welcome">
+    <header>
+        <img src="{% static "blog/images/alex.jpg" %}" alt="Alex - The author of this blog">
+        <h2>Alexander's blog!</h2>
+    </header>
+    <p>Hi, I'm Alex and I love to blog about tech and the world!</p>
+</section>
+
+<section id="latest-posts"> 
+    <h2>My latest Thoughts</h2>
+    <ul> 
+        {% for post in posts %}
+            {% include "blog/includes/post.html" %}
+        {% endfor %}
+    </ul>
+    
+</section>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>I love programing and technology. In my free time I like to go hiking and read books.</p>
+    <p> 
+       My goal is to keep growing and learning new things. 
+    </p>
+    
+</section>
+{% endblock %}
